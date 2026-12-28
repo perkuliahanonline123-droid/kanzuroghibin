@@ -258,7 +258,7 @@
           <a class="tombol polos" id="wa-link" href="#kontak">Tanya lewat WhatsApp</a>
         </div>
       </div>
-      <!-- Foto default pesantren. Akan diganti otomatis oleh foto pertama dari tab Galeri jika ada. -->
+      <!-- Foto hero pesantren (ganti file hero-default.webp untuk mengubahnya). -->
       <img class="foto" id="hero-foto" src="hero-default.webp" alt="Masjid Pesantren Kanzurroghibin" width="684" height="744">
       <svg class="kaligrafi" viewBox="0 0 300 720" aria-hidden="true">
         <text x="150" y="360" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 150 360)" fill="#fff" font-family="Amiri, serif" font-weight="700" font-size="86">وَقُل رَّبِّ زِدْنِي عِلْمًا</text>
@@ -454,13 +454,6 @@
       }
     }
 
-    function setHeroPhoto(url, alt) {
-      if (!url) return;
-      const img = document.getElementById('hero-foto');
-      img.src = url;
-      img.alt = alt || 'Suasana pesantren';
-    }
-
     async function loadPortalData() {
       try {
         const res = await fetch(`${API_URL}?action=all&t=${Date.now()}`);
@@ -509,10 +502,6 @@
               </figure>
             `).join('')
           : '<p class="kosong">Belum ada foto pada tab Galeri.</p>';
-
-        // Foto hero dari galeri (atau berita) pertama yang punya gambar
-        const heroSrc = (galeri.find(g => g.gambar_url) || berita.find(b => b.gambar_url) || {});
-        setHeroPhoto(heroSrc.gambar_url, heroSrc.judul);
 
       } catch (err) {
         console.error(err);
