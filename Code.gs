@@ -1,5 +1,5 @@
 /**
- * API Backend Website Pesantren Kanzu Roghibin
+ * API Backend Website Pesantren Kanzuroghibin
  * Mendukung GET (ambil data JSON) dan POST (simpan formulir PPDB)
  * Otomatis membuat tab/sheet yang belum ada beserta header-nya.
  *
@@ -52,7 +52,7 @@ function ensureSheets() {
   const pengaturan = ss.getSheetByName('Pengaturan');
   if (pengaturan.getLastRow() <= 1) {
     pengaturan.getRange(2, 1, 3, 2).setValues([
-      ['nama_lembaga', 'Kanzu Roghibin'],
+      ['nama_lembaga', 'Kanzuroghibin'],
       ['alamat', ''],
       ['no_wa', '']
     ]);
