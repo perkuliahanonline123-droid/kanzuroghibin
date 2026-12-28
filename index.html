@@ -231,7 +231,7 @@
       <a href="#profil">Profil</a>
       <a href="#program">Program</a>
       <a href="#berita">Berita</a>
-      <a href="#galeri">Galeri</a>
+      <a href="#galeri">Fasilitas</a>
       <a href="#ppdb">PPDB</a>
       <a href="#kontak">Kontak</a>
     </nav>
@@ -241,7 +241,7 @@
         <a href="#profil">Profil</a>
         <a href="#program">Program</a>
         <a href="#berita">Berita</a>
-        <a href="#galeri">Galeri</a>
+        <a href="#galeri">Fasilitas</a>
         <a href="#ppdb">PPDB</a>
         <a href="#kontak">Kontak</a>
       </div>
@@ -281,25 +281,19 @@
     <section class="didik" id="program">
       <p class="eyebrow">Kurikulum &amp; Jenjang</p>
       <h2 class="didik-head">Program Pendidikan</h2>
-      <div id="program-grid" class="program-grid">
-        <p class="kosong">Memuat data program...</p>
-      </div>
+      <div id="program-grid" class="program-grid"></div>
     </section>
 
     <section class="berita" id="berita">
       <p class="eyebrow">Kabar Terkini</p>
       <h2 class="berita-head">Berita &amp; Pengumuman</h2>
-      <div id="berita-grid" class="berita-grid">
-        <p class="kosong">Memuat berita...</p>
-      </div>
+      <div id="berita-grid" class="berita-grid"></div>
     </section>
 
     <section class="sarana" id="galeri">
       <p class="eyebrow">Dokumentasi</p>
-      <h2 class="sarana-head">Galeri Kegiatan</h2>
-      <div id="galeri-grid" class="galeri">
-        <p class="kosong">Memuat galeri...</p>
-      </div>
+      <h2 class="sarana-head">Fasilitas</h2>
+      <div id="galeri-grid" class="galeri"></div>
     </section>
 
     <section class="daftar" id="ppdb">
@@ -385,7 +379,7 @@
       <a href="#profil">Profil</a>
       <a href="#program">Program</a>
       <a href="#berita">Berita</a>
-      <a href="#galeri">Galeri</a>
+      <a href="#galeri">Fasilitas</a>
       <a href="#ppdb">PPDB</a>
       <a href="#kontak">Kontak</a>
     </nav>
@@ -393,6 +387,11 @@
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbwZZPBXEuf_Ty3RgJzfbd3COu_LzYdYJchwKUK_nDn6CGnWumyJCUCOjqvul4qmaR_1/exec';
+    const CACHE_KEY = 'kanzurroghibin_portal_v1';
+
+    // Data awal agar halaman langsung tampil tanpa menunggu Google Apps Script.
+    // Akan otomatis diperbarui di latar belakang dari API.
+    const INITIAL_DATA = {"pengaturan":{"nama_lembaga":"Kanzurroghibin","alamat":"Jl. Industri, Moropelang, Kec. Babat, Kabupaten Lamongan, Jawa Timur 62271","no_wa":"085759377241"},"program":[{"jenjang":"Pesantren","nama_program":"Program Unggulan Bahasa Arab","deskripsi":"Program intensif penguasaan bahasa Arab aktif dan pasif meliputi maharah istima', kalam, qira'ah, kitabah, serta kajian ilmu nahwu dan sharaf untuk mendukung pemahaman kitab kuning dan komunikasi sehari-hari."},{"jenjang":"Pesantren","nama_program":"Muhadatsah Yaumiyah","deskripsi":"Program pembiasaan percakapan bahasa Arab harian di lingkungan asrama dan kelas untuk melatih kelancaran berbicara (maharah kalam) serta memperkaya ungkapan komunikatif sehari-hari."},{"jenjang":"Pesantren","nama_program":"Kajian Kitab Kuning & Nahwu Sharaf","deskripsi":"Program pendalaman kaidah tata bahasa Arab (nahwu dan sharaf) secara aplikatif melalui metode sorogan dan bandongan untuk membekali santri kemampuan membaca dan memahami kitab kuning secara mandiri."},{"jenjang":"Pesantren","nama_program":"Khitobah & Debat Bahasa Arab","deskripsi":"Program pelatihan pidato (khitobah) dan debat ilmiah berbahasa Arab untuk mengasah keberanian berbicara di depan umum, ketajaman argumentasi, serta penguasaan retorika (balaghah)."},{"jenjang":"Pesantren","nama_program":"Tahfidz Mufradat & Qawaid","deskripsi":"Program hafalan terstruktur kosakata bahasa Arab (mufradat) tematik beserta kaidah dasar (qawaid) dan tashrif untuk memperkuat fondasi penguasaan bahasa Arab aktif maupun pasif."},{"jenjang":"Pesantren","nama_program":"Persiapan Studi Timur Tengah","deskripsi":"Program bimbingan intensif bahasa Arab akademik, pemahaman teks keislaman klasik dan kontemporer, serta latihan ujian masuk (TOAFL) bagi santri yang melanjutkan studi ke Timur Tengah."}],"berita":[],"galeri":[{"judul":"Kolam renang","gambar_url":"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTeszN37gaB0nlbvShXXYUwGkhgUdiG16fYjqQxIGzTAA&s=10"},{"judul":"Ruang kelas","gambar_url":"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXWE2ISgYMjhCjksHLCTGxeXAL7W_wLfa2U_djhF124ngzJbOrXs1_hQOr&s=10"},{"judul":"Aula","gambar_url":"https://images.pexels.com/photos/35623827/pexels-photo-35623827.jpeg"},{"judul":"Perpustakaan","gambar_url":"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRKCKX3wr9oHnh1WpFwy70jvuiR4-Hc-hA7yEOjlFtASw&s=10"}]};
 
     const esc = (v) => String(v ?? '').replace(/[&<>"']/g, c => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -451,62 +450,72 @@
       }
     }
 
-    async function loadPortalData() {
+    function renderData(raw) {
+      const { pengaturan = {}, program = [], berita = [], galeri = [] } = raw || {};
+      applySettings(pengaturan);
+
+      // Program
+      const programGrid = document.getElementById('program-grid');
+      programGrid.innerHTML = program.length
+        ? program.map(p => `
+            <article class="kartu-program">
+              <p class="jenjang">${esc(p.jenjang || 'Program')}</p>
+              <h3>${esc(p.nama_program || 'Program')}</h3>
+              <p>${esc(p.deskripsi || '')}</p>
+            </article>
+          `).join('')
+        : '<p class="kosong">Belum ada data pada tab Program.</p>';
+
+      // Berita
+      const beritaGrid = document.getElementById('berita-grid');
+      beritaGrid.innerHTML = berita.length
+        ? berita.map(b => `
+            <article class="kartu-berita">
+              ${b.gambar_url ? `
+                <figure><img src="${esc(b.gambar_url)}" alt="${esc(b.judul || '')}" loading="lazy" decoding="async"></figure>
+              ` : ''}
+              <div class="isi">
+                <p class="meta">${esc([b.tanggal, b.kategori].filter(Boolean).join(' · ') || 'Berita')}</p>
+                <h3>${esc(b.judul || '')}</h3>
+                <p>${esc(b.ringkasan || b.isi || '')}</p>
+              </div>
+            </article>
+          `).join('')
+        : '<p class="kosong">Belum ada berita terpublikasi.</p>';
+
+      // Fasilitas (Galeri)
+      const galeriGrid = document.getElementById('galeri-grid');
+      galeriGrid.innerHTML = galeri.length
+        ? galeri.slice(0, 8).map(g => `
+            <figure>
+              ${g.gambar_url ? `<img src="${esc(g.gambar_url)}" alt="${esc(g.judul || 'Fasilitas')}" loading="lazy" decoding="async">` : ''}
+              <figcaption>${esc(g.judul || 'Fasilitas')}</figcaption>
+            </figure>
+          `).join('')
+        : '<p class="kosong">Belum ada foto pada tab Galeri.</p>';
+    }
+
+    async function refreshPortalData() {
       try {
-        const res = await fetch(`${API_URL}?action=all&t=${Date.now()}`);
+        const res = await fetch(`${API_URL}?action=all&t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
         const json = await res.json();
-        if (json.status !== 'success') throw new Error(json.message || 'Gagal memuat data');
-
-        const { pengaturan = {}, program = [], berita = [], galeri = [] } = json.data || {};
-        applySettings(pengaturan);
-
-        // Program
-        const programGrid = document.getElementById('program-grid');
-        programGrid.innerHTML = program.length
-          ? program.map(p => `
-              <article class="kartu-program">
-                <p class="jenjang">${esc(p.jenjang || 'Program')}</p>
-                <h3>${esc(p.nama_program || 'Program')}</h3>
-                <p>${esc(p.deskripsi || '')}</p>
-              </article>
-            `).join('')
-          : '<p class="kosong">Belum ada data pada tab Program.</p>';
-
-        // Berita
-        const beritaGrid = document.getElementById('berita-grid');
-        beritaGrid.innerHTML = berita.length
-          ? berita.map(b => `
-              <article class="kartu-berita">
-                ${b.gambar_url ? `
-                  <figure><img src="${esc(b.gambar_url)}" alt="${esc(b.judul || '')}" loading="lazy"></figure>
-                ` : ''}
-                <div class="isi">
-                  <p class="meta">${esc([b.tanggal, b.kategori].filter(Boolean).join(' · ') || 'Berita')}</p>
-                  <h3>${esc(b.judul || '')}</h3>
-                  <p>${esc(b.ringkasan || b.isi || '')}</p>
-                </div>
-              </article>
-            `).join('')
-          : '<p class="kosong">Belum ada berita terpublikasi.</p>';
-
-        // Galeri
-        const galeriGrid = document.getElementById('galeri-grid');
-        galeriGrid.innerHTML = galeri.length
-          ? galeri.slice(0, 8).map(g => `
-              <figure>
-                ${g.gambar_url ? `<img src="${esc(g.gambar_url)}" alt="${esc(g.judul || 'Dokumentasi')}" loading="lazy">` : ''}
-                <figcaption>${esc(g.judul || 'Dokumentasi')}</figcaption>
-              </figure>
-            `).join('')
-          : '<p class="kosong">Belum ada foto pada tab Galeri.</p>';
-
+        if (json.status !== 'success' || !json.data) throw new Error(json.message || 'Gagal memuat data');
+        renderData(json.data);
+        try { localStorage.setItem(CACHE_KEY, JSON.stringify(json.data)); } catch (_) {}
       } catch (err) {
-        console.error(err);
-        document.getElementById('program-grid').innerHTML = '<p class="kosong">Data program belum dapat dimuat.</p>';
-        document.getElementById('berita-grid').innerHTML = '<p class="kosong">Data berita belum dapat dimuat.</p>';
-        document.getElementById('galeri-grid').innerHTML = '<p class="kosong">Data galeri belum dapat dimuat.</p>';
+        console.error(err); // tetap tampilkan data awal/cache
       }
     }
+
+    // Tampilkan langsung dari cache browser atau data awal (tanpa menunggu API)
+    let firstData = INITIAL_DATA;
+    try {
+      const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+      if (cached && typeof cached === 'object' && cached.pengaturan) firstData = cached;
+    } catch (_) {}
+    renderData(firstData);
+    refreshPortalData();
 
     // Submit PPDB
     document.getElementById('ppdb-form').addEventListener('submit', async (e) => {
@@ -540,8 +549,6 @@
         submitBtn.disabled = false;
       }
     });
-
-    loadPortalData();
   </script>
 </body>
 </html>
