@@ -162,7 +162,7 @@
     /* Footer */
     footer{background:#23261E;color:#D9DDCF;padding:24px var(--tepi);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;font-size:.95rem}
     footer p{padding:8px 0}
-    footer strong{color:#fff;font-family:var(--display)}
+    footer strong{color:#fff;font-family:var(--display);font-weight:800;letter-spacing:-.02em;font-size:1.15rem}
     footer nav{display:flex;flex-wrap:wrap;gap:0 24px}
     footer a{color:#D9DDCF;display:inline-block;padding:8px 0;text-decoration:none}
     footer a:hover{color:var(--limau);text-decoration:underline}
@@ -374,7 +374,7 @@
   </main>
 
   <footer>
-    <p><strong id="footer-brand">Kanzurroghibin</strong><br><span id="footer-alamat">Alamat belum diatur di tab Pengaturan.</span></p>
+    <p><strong id="footer-brand">Pondok Pesantren Kanzurroghibin</strong><br><span id="footer-alamat">Alamat belum diatur di tab Pengaturan.</span></p>
     <nav aria-label="Tautan footer">
       <a href="#profil">Profil</a>
       <a href="#program">Program</a>
@@ -426,7 +426,10 @@
       if (s.nama_lembaga) {
         document.getElementById('page-title').textContent = s.nama_lembaga;
         document.getElementById('nav-brand').textContent = s.nama_lembaga;
-        document.getElementById('footer-brand').textContent = s.nama_lembaga;
+        document.getElementById('footer-brand').textContent =
+          /^pondok\s+pesantren/i.test(String(s.nama_lembaga))
+            ? s.nama_lembaga
+            : 'Pondok Pesantren ' + s.nama_lembaga;
       }
       if (s.hero_title) document.getElementById('hero-title').textContent = s.hero_title;
       if (s.hero_desc) document.getElementById('hero-desc').textContent = s.hero_desc;
