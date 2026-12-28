@@ -133,7 +133,7 @@
     .pita-item + .pita-item{border-left:1px solid var(--garis)}
     .pita-nomor{font-family:var(--display);font-style:italic;font-weight:500;font-size:1.5rem;line-height:1.1;color:var(--emas);flex:none}
     .pita b{display:block;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--tinta);margin-bottom:4px}
-    .pita span{display:block;font-size:.84rem;color:var(--abu);line-height:1.55}
+    .pita-item div span{display:block;font-size:.84rem;color:var(--abu);line-height:1.55}
 
     /* Nilai */
     .nilai{background:var(--ivori)}
@@ -167,9 +167,14 @@
     .berita-utama h3{font-family:var(--display);font-weight:600;font-size:clamp(1.8rem,1.3rem + 1.4vw,2.5rem);line-height:1.08;color:var(--tinta);margin-bottom:12px}
     .berita-utama > .berita-isi > p:last-child{color:var(--abu);font-size:.93rem;line-height:1.7;max-width:60ch}
     .berita-list{display:grid}
-    .berita-item{padding:20px 0;border-top:1px solid var(--garis)}
+    .berita-item{display:grid;grid-template-columns:104px 1fr;gap:16px;align-items:center;padding:16px 0;border-top:1px solid var(--garis)}
+    .berita-item.tanpa-foto{grid-template-columns:1fr}
     .berita-item:first-child{border-top:0;padding-top:0}
-    .berita-item h3{font-family:var(--display);font-weight:600;font-size:1.32rem;line-height:1.2;color:var(--tinta)}
+    .berita-item .thumb{margin:0;border-radius:4px;overflow:hidden;aspect-ratio:4/3;background:var(--ivori-2);border:1px solid var(--garis)}
+    .berita-item .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+    .berita-item:hover .thumb img{transform:scale(1.04)}
+    .berita-item .meta{margin-bottom:5px;font-size:.6rem}
+    .berita-item h3{font-family:var(--display);font-weight:600;font-size:1.2rem;line-height:1.2;color:var(--tinta)}
 
     /* Fasilitas */
     .sarana{background:var(--putih)}
@@ -261,6 +266,7 @@
       .berita-grid{grid-template-columns:1fr;gap:36px}
       .berita-list{border-top:1px solid var(--garis);padding-top:4px}
       .berita-item:first-child{border-top:0;padding-top:4px}
+      .berita-item{grid-template-columns:130px 1fr}
       .daftar-grid{grid-template-columns:1fr}
       .nilai-grid{grid-template-columns:1fr 1fr;gap:24px}
     }
@@ -693,9 +699,12 @@
           </article>
           <div class="berita-list">
             ${sisa.map(b => `
-              <article class="berita-item">
-                <p class="meta">${esc([b.tanggal, b.kategori].filter(Boolean).join(' · ') || 'Berita')}</p>
-                <h3>${esc(b.judul || '')}</h3>
+              <article class="berita-item${!b.gambar_url ? ' tanpa-foto' : ''}">
+                ${b.gambar_url ? `<figure class="thumb"><img src="${esc(b.gambar_url)}" alt="${esc(b.judul || '')}" loading="lazy" decoding="async"></figure>` : ''}
+                <div>
+                  <p class="meta">${esc([b.tanggal, b.kategori].filter(Boolean).join(' · ') || 'Berita')}</p>
+                  <h3>${esc(b.judul || '')}</h3>
+                </div>
               </article>
             `).join('')}
           </div>`;
