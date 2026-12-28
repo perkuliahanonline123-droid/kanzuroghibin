@@ -49,7 +49,8 @@
     /* Header */
     .atas{position:relative;z-index:3;background:var(--limau);padding:22px var(--tepi);display:flex;align-items:center;gap:clamp(24px,4vw,56px)}
     .merek{display:flex;align-items:center;gap:12px;color:var(--arang);text-decoration:none;font-size:1.35rem;font-weight:700;line-height:1.05}
-    .merek .logo{height:54px;width:auto;flex:none;filter:drop-shadow(0 1px 2px rgba(46,49,40,.18))}
+    .merek .logo-plat{width:58px;height:58px;flex:none;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 2px 10px rgba(46,49,40,.22)}
+    .merek .logo{height:48px;width:auto;display:block}
     .merek small{display:block;text-align:left;font:700 .95rem/1.4 'Amiri',serif;font-weight:700}
     .atas nav{display:flex;gap:clamp(16px,2vw,28px);margin-left:auto}
     .atas nav a{color:var(--arang);text-decoration:none;font-weight:600;padding:10px 0;white-space:nowrap}
@@ -178,7 +179,8 @@
     @media(max-width:860px){
       .atas{padding-block:16px}
       .merek{font-size:1.15rem}
-      .merek .logo{height:46px}
+      .merek .logo-plat{width:48px;height:48px}
+      .merek .logo{height:40px}
       .merek small{font-size:.82rem}
       .hero{display:block;min-height:0}
       .kata{padding:28px var(--tepi) 36px;max-width:none}
@@ -202,7 +204,8 @@
     @media(max-width:480px){
       .atas{gap:10px}
       .merek{gap:8px;font-size:.98rem}
-      .merek .logo{height:38px}
+      .merek .logo-plat{width:42px;height:42px}
+      .merek .logo{height:35px}
       .merek small{font-size:.72rem}
       .menu summary{min-height:40px;padding:0 12px;font-size:.85rem}
     }
@@ -218,7 +221,7 @@
 
   <header class="atas">
     <a class="merek" href="#profil" aria-label="Kanzurroghibin — beranda">
-      <img class="logo" src="logo.webp" alt="" width="492" height="512">
+      <span class="logo-plat"><img class="logo" src="logo.webp" alt="" width="492" height="512"></span>
       <span>
         <span id="nav-brand">Kanzurroghibin</span>
         <small lang="ar" dir="rtl">معهد كنز الراغبين الإسلامي</small>
