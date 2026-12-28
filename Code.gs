@@ -118,7 +118,7 @@ function doGet(e) {
 
     if (action === 'berita') {
       responseData = sheetToJson('Berita')
-        .filter(b => String(b.status).toLowerCase() === 'publish')
+        .filter(b => String(b.status || '').trim().toLowerCase().startsWith('publish'))
         .reverse(); // terbaru di atas
     } else if (action === 'program') {
       responseData = sheetToJson('Program');
@@ -129,7 +129,7 @@ function doGet(e) {
     } else {
       // action === 'all'
       const allBerita = sheetToJson('Berita')
-        .filter(b => String(b.status).toLowerCase() === 'publish')
+        .filter(b => String(b.status || '').trim().toLowerCase().startsWith('publish'))
         .reverse();
 
       responseData = {
