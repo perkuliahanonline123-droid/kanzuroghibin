@@ -1,16 +1,70 @@
 /**
- * API Backend Website Pesantren
+ * API Backend Website Pesantren Kanzurroghibin
  * Mendukung GET (ambil data JSON) dan POST (simpan formulir PPDB)
+ * Otomatis membuat tab/sheet yang belum ada beserta header-nya.
  *
  * Deploy: Deploy > New deployment > Web app
  *   Execute as     : Me
- *   Who has access : Anyone   <-- wajib "Anyone", bukan "Anyone with Google account"
+ *   Who has access : Anyone
  * Setiap kali kode diubah, buat versi baru (Manage deployments > Edit > New version)
  */
+
+// Struktur sheet yang dibuat otomatis
+const SHEET_SCHEMA = {
+  Pengaturan: ['key', 'value'],
+  Program: ['jenjang', 'nama_program', 'deskripsi'],
+  Berita: ['judul', 'tanggal', 'kategori', 'ringkasan', 'isi', 'gambar_url', 'status'],
+  Galeri: ['judul', 'gambar_url'],
+  PPDB: [
+    'timestamp', 'nama_lengkap', 'nisn', 'jenis_kelamin', 'tempat_tgl_lahir',
+    'asal_sekolah', 'jenjang_pilihan', 'nama_wali', 'no_wa_wali', 'alamat'
+  ]
+};
 
 // Normalisasi nama header/key: trim, lowercase, spasi -> underscore
 function normKey(v) {
   return String(v == null ? '' : v).trim().toLowerCase().replace(/\s+/g, '_');
+}
+
+// Buat sheet + header otomatis jika belum ada
+function ensureSheets() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+
+  Object.keys(SHEET_SCHEMA).forEach(name => {
+    const headers = SHEET_SCHEMA[name];
+    let sheet = ss.getSheetByName(name);
+    if (!sheet) sheet = ss.insertSheet(name);
+
+    // Jika belum ada isi sama sekali, tulis baris header
+    if (sheet.getLastRow() === 0) {
+      sheet.getRange(1, 1, 1, headers.length).setValues([headers]);
+      const head = sheet.getRange(1, 1, 1, headers.length);
+      head.setFontWeight('bold');
+      head.setBackground('#3F6104');
+      head.setFontColor('#ffffff');
+      head.setVerticalAlignment('middle');
+      sheet.setFrozenRows(1);
+      headers.forEach((h, i) => sheet.setColumnWidth(i + 1, Math.max(130, h.length * 13)));
+    }
+  });
+
+  // Isi nilai default Pengaturan jika masih kosong (baru ada header)
+  const pengaturan = ss.getSheetByName('Pengaturan');
+  if (pengaturan.getLastRow() <= 1) {
+    pengaturan.getRange(2, 1, 3, 2).setValues([
+      ['nama_lembaga', 'Kanzurroghibin'],
+      ['alamat', ''],
+      ['no_wa', '']
+    ]);
+  }
+
+  return ss;
+}
+
+// Fungsi ini bisa dijalankan manual dari editor Apps Script untuk membuat semua sheet
+function setupSheets() {
+  ensureSheets();
+  return 'Sheet siap: ' + Object.keys(SHEET_SCHEMA).join(', ');
 }
 
 // Mengubah isi sheet menjadi array of objects
@@ -26,7 +80,7 @@ function sheetToJson(sheetName) {
   const rows = values.slice(1);
 
   return rows
-    .filter(row => row.some(cell => cell !== '' && cell !== null)) // lewati baris kosong
+    .filter(row => row.some(cell => cell !== '' && cell !== null))
     .map(row => {
       const obj = {};
       headers.forEach((header, index) => {
@@ -42,7 +96,6 @@ function sheetToJson(sheetName) {
 }
 
 // Mengubah sheet Pengaturan (key-value) menjadi object
-// Key dinormalisasi agar "Nama Lembaga" / "nama_lembaga" sama-sama terbaca
 function getSettingsObject() {
   const data = sheetToJson('Pengaturan');
   const settings = {};
@@ -57,6 +110,7 @@ function getSettingsObject() {
 // Endpoint GET
 function doGet(e) {
   try {
+    ensureSheets();
     const action = (e && e.parameter && e.parameter.action)
       ? String(e.parameter.action).toLowerCase()
       : 'all';
@@ -108,13 +162,13 @@ function safeCell(v) {
 // Endpoint POST: menerima kiriman formulir PPDB
 function doPost(e) {
   try {
-    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const ss = ensureSheets();
     const sheet = ss.getSheetByName('PPDB');
     if (!sheet) {
       throw new Error('Tab PPDB tidak ditemukan di Google Sheets.');
     }
 
-    // --- Perbaikan utama: baca body JSON walau Content-Type text/plain ---
+    // Baca body JSON walau Content-Type text/plain
     let params = {};
     const body = (e && e.postData && e.postData.contents) ? String(e.postData.contents) : '';
     const type = (e && e.postData && e.postData.type) ? String(e.postData.type) : '';
@@ -130,7 +184,7 @@ function doPost(e) {
       params = (e && e.parameter) || {};
     }
 
-    // --- Validasi wajib ---
+    // Validasi field wajib
     const required = ['nama_lengkap', 'jenis_kelamin', 'jenjang_pilihan', 'nama_wali', 'no_wa_wali'];
     const missing = required.filter(f => !String(params[f] == null ? '' : params[f]).trim());
     if (missing.length > 0) {
@@ -145,12 +199,11 @@ function doPost(e) {
     const timestamp = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd HH:mm:ss');
     const noWa = String(params.no_wa_wali || '').replace(/\D/g, ''); // hanya angka, 0 depan aman
 
-    // --- Mapping berdasarkan header sheet agar tahan perubahan urutan kolom ---
+    // Mapping berdasarkan header sheet agar tahan perubahan urutan kolom
     const lastCol = sheet.getLastColumn();
     const headers = sheet.getRange(1, 1, 1, lastCol).getValues()[0].map(normKey);
 
     const values = headers.map(header => {
-      // kolom timestamp / waktu daftar otomatis diisi
       if (header === 'timestamp' || header === 'waktu' || header === 'tanggal_daftar') {
         return timestamp;
       }
@@ -162,7 +215,7 @@ function doPost(e) {
       return safeCell(val);
     });
 
-    // Pastikan kolom pertama selalu terisi walau header tidak dikenal
+    // Fallback jika semua header tidak dikenali
     if (!values.some(v => v !== '')) {
       values.splice(0, values.length,
         timestamp, safeCell(params.nama_lengkap), safeCell(params.nisn),
