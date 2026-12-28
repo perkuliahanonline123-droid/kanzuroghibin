@@ -49,10 +49,10 @@
     /* Header */
     .atas{position:relative;z-index:3;background:var(--limau);padding:22px var(--tepi);display:flex;align-items:center;gap:clamp(24px,4vw,56px)}
     .merek{display:flex;align-items:center;gap:12px;color:var(--arang);text-decoration:none;font-size:1.35rem;font-weight:700;line-height:1.05}
-    .merek .logo-plat{width:58px;height:58px;flex:none;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 2px 10px rgba(46,49,40,.22)}
-    .merek .logo{height:48px;width:auto;display:block}
-    .merek small{display:block;text-align:left;font:700 .95rem/1.4 'Amiri',serif;font-weight:700}
-    .atas nav{display:flex;gap:clamp(16px,2vw,28px);margin-left:auto}
+    .merek .logo-plat{width:62px;height:62px;flex:none;display:grid;place-items:center;filter:brightness(1.06) saturate(1.08) drop-shadow(0 0 3px rgba(255,255,255,.95)) drop-shadow(0 0 10px rgba(255,255,255,.85)) drop-shadow(0 0 20px rgba(255,255,255,.55))}
+    .merek .logo{height:56px;width:auto;display:block}
+    .merek small{display:block;text-align:left;font:700 1.25rem/1.35 'Amiri',serif;font-weight:700}
+    .atas nav{display:flex;gap:clamp(16px,1.8vw,26px)}
     .atas nav a{color:var(--arang);text-decoration:none;font-weight:600;padding:10px 0;white-space:nowrap}
     .atas nav a:hover{text-decoration:underline;text-decoration-thickness:2px}
     .menu{display:none}
@@ -177,11 +177,11 @@
       .menu a:hover{background:var(--embun)}
     }
     @media(max-width:860px){
-      .atas{padding-block:16px}
+      .atas{padding-block:16px;gap:12px}
       .merek{font-size:1.15rem}
-      .merek .logo-plat{width:48px;height:48px}
-      .merek .logo{height:40px}
-      .merek small{font-size:.82rem}
+      .merek .logo-plat{width:52px;height:52px}
+      .merek .logo{height:47px}
+      .merek small{font-size:1rem}
       .hero{display:block;min-height:0}
       .kata{padding:28px var(--tepi) 36px;max-width:none}
       .kata p{margin:18px 0 26px;font-size:1.1rem}
@@ -204,9 +204,9 @@
     @media(max-width:480px){
       .atas{gap:10px}
       .merek{gap:8px;font-size:.98rem}
-      .merek .logo-plat{width:42px;height:42px}
-      .merek .logo{height:35px}
-      .merek small{font-size:.72rem}
+      .merek .logo-plat{width:44px;height:44px}
+      .merek .logo{height:40px}
+      .merek small{font-size:.82rem}
       .menu summary{min-height:40px;padding:0 12px;font-size:.85rem}
     }
     @media(prefers-reduced-motion:reduce){
