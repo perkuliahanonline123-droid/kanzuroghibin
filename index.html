@@ -94,23 +94,23 @@
 
     /* Tombol */
     .tombol{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;background:var(--hijau);color:var(--ivori);border:0;border-radius:4px;font:600 .88rem/1 var(--body);letter-spacing:.01em;text-decoration:none;cursor:pointer;overflow:hidden;isolation:isolate;transition:color .25s ease,box-shadow .25s ease;-webkit-tap-highlight-color:transparent;text-align:center}
-    .tombol::before{content:"";position:absolute;z-index:-1;left:var(--x,50%);top:var(--y,50%);width:230%;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.16);transform:translate(-50%,-50%) scale(0);transition:transform .5s ease-out}
+    .tombol::before{content:"";position:absolute;z-index:-1;left:var(--x,50%);top:var(--y,50%);width:230%;aspect-ratio:1;border-radius:50%;background:var(--emas);transform:translate(-50%,-50%) scale(0);transition:transform .5s ease-out}
     .tombol:hover::before,.tombol.nyala::before{transform:translate(-50%,-50%) scale(1)}
-    .tombol:hover,.tombol.nyala{color:var(--ivori)}
+    .tombol:hover,.tombol.nyala{color:#12231C}
     .tombol.emas{background:var(--emas);color:#12231C}
+    .tombol.emas::before{background:#fff}
     .tombol.emas:hover,.tombol.emas.nyala{color:#12231C}
     .tombol.polos{background:transparent;color:var(--ivori);box-shadow:inset 0 0 0 1px rgba(247,243,234,.35)}
-    .tombol.polos::before{background:rgba(255,255,255,.12)}
-    .tombol.polos:hover,.tombol.polos.nyala{color:var(--ivori)}
+    .tombol.polos::before{background:var(--emas)}
+    .tombol.polos:hover,.tombol.polos.nyala{color:#12231C}
+    .tombol:active,.wa a:active{transform:scale(.97)}
     .tombol:disabled{opacity:.65;cursor:wait}
-    .kenyal{animation:kenyal .5s cubic-bezier(.2,.8,.2,1)}
+    .kenyal{animation:kenyal .6s cubic-bezier(.2,.8,.2,1);transform-origin:center}
     @keyframes kenyal{
-      0%{transform:scale(1)}
-      22%{transform:scale(1.06,.87)}
-      44%{transform:scale(.95,1.09)}
-      66%{transform:scale(1.03,.96)}
+      20%{transform:scale(1.07,.86)}
+      42%{transform:scale(.95,1.1)}
+      64%{transform:scale(1.03,.96)}
       82%{transform:scale(.99,1.02)}
-      100%{transform:scale(1)}
     }
     .kepala-cta{min-height:40px;padding:0 18px;font-size:.8rem}
     .panah{transition:transform .25s ease}
@@ -238,7 +238,7 @@
     .kontak-sub{color:rgba(247,243,234,.62);margin:14px auto 28px;max-width:46ch;font-size:.93rem}
     .wa{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-bottom:24px}
     .wa a{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;flex-direction:column;align-items:center;gap:2px;background:var(--emas);color:#12231C;text-decoration:none;border-radius:4px;padding:13px 30px;font-size:1.05rem;font-weight:700;font-variant-numeric:tabular-nums;transition:color .25s;min-width:230px}
-    .wa a::before{content:"";position:absolute;z-index:-1;left:var(--x,50%);top:var(--y,50%);width:230%;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.22);transform:translate(-50%,-50%) scale(0);transition:transform .5s ease-out}
+    .wa a::before{content:"";position:absolute;z-index:-1;left:var(--x,50%);top:var(--y,50%);width:230%;aspect-ratio:1;border-radius:50%;background:#fff;transform:translate(-50%,-50%) scale(0);transition:transform .5s ease-out}
     .wa a:hover::before,.wa a.nyala::before{transform:translate(-50%,-50%) scale(1)}
     .wa b{display:block;font-size:.62rem;font-family:var(--body);letter-spacing:.16em;text-transform:uppercase;opacity:.75}
     .kontak address{font-style:normal;color:rgba(247,243,234,.62);font-size:.86rem;max-width:50ch;margin:0 auto}
@@ -590,11 +590,13 @@
       el.addEventListener('pointerenter', ev => { if (ev.pointerType === 'mouse') { setPoint(ev); el.classList.add('nyala'); } });
       el.addEventListener('pointerleave', ev => { if (ev.pointerType === 'mouse') el.classList.remove('nyala'); });
       el.addEventListener('pointerdown', ev => {
+        setPoint(ev);
         el.classList.remove('kenyal');
         void el.offsetWidth;
         el.classList.add('kenyal');
+        clearTimeout(el._kenyalTimer);
+        el._kenyalTimer = setTimeout(() => el.classList.remove('kenyal'), 700);
         if (ev.pointerType !== 'mouse') {
-          setPoint(ev);
           el.classList.add('nyala');
           setTimeout(() => el.classList.remove('nyala'), 700);
         }
