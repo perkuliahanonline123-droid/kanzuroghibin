@@ -94,14 +94,13 @@
 
     /* Tombol */
     .tombol{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;background:var(--hijau);color:var(--ivori);border:0;border-radius:4px;font:600 .88rem/1 var(--body);letter-spacing:.01em;text-decoration:none;cursor:pointer;overflow:hidden;isolation:isolate;transition:color .25s ease,box-shadow .25s ease;-webkit-tap-highlight-color:transparent;text-align:center}
-    .tombol::before{content:"";position:absolute;z-index:-1;left:var(--x,50%);top:var(--y,50%);width:230%;aspect-ratio:1;border-radius:50%;background:var(--emas);transform:translate(-50%,-50%) scale(0);transition:transform .5s ease-out}
+    .tombol::before{content:"";position:absolute;z-index:-1;left:var(--x,50%);top:var(--y,50%);width:230%;aspect-ratio:1;border-radius:50%;background:#fff;transform:translate(-50%,-50%) scale(0);transition:transform .5s ease-out}
     .tombol:hover::before,.tombol.nyala::before{transform:translate(-50%,-50%) scale(1)}
     .tombol:hover,.tombol.nyala{color:#12231C}
     .tombol.emas{background:var(--emas);color:#12231C}
-    .tombol.emas::before{background:#fff}
     .tombol.emas:hover,.tombol.emas.nyala{color:#12231C}
     .tombol.polos{background:transparent;color:var(--ivori);box-shadow:inset 0 0 0 1px rgba(247,243,234,.35)}
-    .tombol.polos::before{background:var(--emas)}
+    .tombol.polos::before{background:#fff}
     .tombol.polos:hover,.tombol.polos.nyala{color:#12231C}
     .tombol:active,.wa a:active{transform:scale(.97)}
     .tombol:disabled{opacity:.65;cursor:wait}
