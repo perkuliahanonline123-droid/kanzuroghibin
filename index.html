@@ -103,6 +103,15 @@
     .tombol.polos::before{background:rgba(255,255,255,.12)}
     .tombol.polos:hover,.tombol.polos.nyala{color:var(--ivori)}
     .tombol:disabled{opacity:.65;cursor:wait}
+    .kenyal{animation:kenyal .5s cubic-bezier(.2,.8,.2,1)}
+    @keyframes kenyal{
+      0%{transform:scale(1)}
+      22%{transform:scale(1.06,.87)}
+      44%{transform:scale(.95,1.09)}
+      66%{transform:scale(1.03,.96)}
+      82%{transform:scale(.99,1.02)}
+      100%{transform:scale(1)}
+    }
     .kepala-cta{min-height:40px;padding:0 18px;font-size:.8rem}
     .panah{transition:transform .25s ease}
     .tombol:hover .panah{transform:translateX(3px)}
@@ -305,6 +314,7 @@
     @media(prefers-reduced-motion:reduce){
       html{scroll-behavior:auto}
       .tombol,.tombol::before,.wa a::before,.kartu-program,.berita-utama .foto img,.galeri figure img{transition:none!important}
+      .kenyal{animation:none!important}
       .anim .reveal{opacity:1!important;transform:none!important;transition:none!important}
     }
   </style>
@@ -580,10 +590,17 @@
       el.addEventListener('pointerenter', ev => { if (ev.pointerType === 'mouse') { setPoint(ev); el.classList.add('nyala'); } });
       el.addEventListener('pointerleave', ev => { if (ev.pointerType === 'mouse') el.classList.remove('nyala'); });
       el.addEventListener('pointerdown', ev => {
-        if (ev.pointerType === 'mouse') return;
-        setPoint(ev);
-        el.classList.add('nyala');
-        setTimeout(() => el.classList.remove('nyala'), 700);
+        el.classList.remove('kenyal');
+        void el.offsetWidth;
+        el.classList.add('kenyal');
+        if (ev.pointerType !== 'mouse') {
+          setPoint(ev);
+          el.classList.add('nyala');
+          setTimeout(() => el.classList.remove('nyala'), 700);
+        }
+      });
+      el.addEventListener('animationend', ev => {
+        if (ev.animationName === 'kenyal') el.classList.remove('kenyal');
       });
     });
 
